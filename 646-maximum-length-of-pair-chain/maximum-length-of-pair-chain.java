@@ -4,15 +4,16 @@ class Solution {
         Arrays.sort(pairs,Comparator.comparingDouble(o -> o[1]));
         int n = pairs.length;
         
-        int lastSelectedEnd = pairs[0][1];
-        int maxChain = 1;
+        int lastEnd = pairs[0][1];
+        int count = 1;
 
-        for(int i = 1; i < n; i++){
-            if(pairs[i][0] > lastSelectedEnd){
-                maxChain ++;
-                lastSelectedEnd = pairs[i][1];
+        for (int[] pair : pairs) {
+            if (pair[0] > lastEnd) {
+                count++;
+                lastEnd = pair[1];
             }
         }
-        return maxChain;
+
+        return count;
     }
 }
