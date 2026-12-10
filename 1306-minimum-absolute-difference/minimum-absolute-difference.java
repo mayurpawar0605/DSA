@@ -6,14 +6,14 @@ class Solution {
 
         int minDiff = Integer.MAX_VALUE;
         for(int i = 0; i < n - 1; i++){
-            int diff = Math.abs(arr[i + 1] - arr[i]);
-            minDiff = Math.min(minDiff, diff);
+            // int diff = Math.abs(arr[i + 1] - arr[i]);
+            minDiff = Math.min(minDiff, arr[i + 1] - arr[i]);
         }
 
         List<List<Integer>> ans = new ArrayList<>();
 
         for(int i = 0; i < n - 1; i++){
-            if(Math.abs(arr[i+1] - arr[i]) == minDiff){
+            if(arr[i + 1] - arr[i] == minDiff){
                 List<Integer> temp = new ArrayList<>();
                 temp.add(arr[i]);
                 temp.add(arr[i + 1]);
