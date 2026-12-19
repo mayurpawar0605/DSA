@@ -19,7 +19,7 @@ class Solution {
             return null;
         }
         //IMP FORMULA
-        int mid = st + (ed - st) / 2;
+        int mid = (ed + st) / 2;
         TreeNode root = new TreeNode(nums[mid]);
 
         root.left = BuildTree(nums,st,mid - 1);
