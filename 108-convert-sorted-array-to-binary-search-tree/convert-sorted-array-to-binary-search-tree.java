@@ -14,21 +14,21 @@
  * }
  */
 class Solution {
-    public static TreeNode BuildTree(int[] nums, int st, int ed){
-        if(st > ed){
+    public static TreeNode BuildTree(int[] nums, int st, int ed) {
+        if (st > ed) {
             return null;
         }
-        //IMP FORMULA
-        int mid = (ed + st) / 2;
+        int mid = (st + ed) / 2;
         TreeNode root = new TreeNode(nums[mid]);
 
-        root.left = BuildTree(nums,st,mid - 1);
-        root.right = BuildTree(nums,mid+1,ed);
+        root.left = BuildTree(nums, st, mid - 1);
+        root.right = BuildTree(nums, mid + 1, ed);
 
         return root;
-        }
+    }
+
     public TreeNode sortedArrayToBST(int[] nums) {
-        TreeNode root = BuildTree(nums,0,nums.length - 1);
+        TreeNode root = BuildTree(nums, 0, nums.length - 1);
         return root;
     }
 }
