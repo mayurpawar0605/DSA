@@ -1,38 +1,39 @@
 class Solution {
-    public int[] maxSlidingWindow(int[] nums, int k) {
-        int n = nums.length;
-        int[] ans = new int [n-k + 1];
-        Deque<Integer> q = new ArrayDeque<>();
+    static class Info implements Comparable<Info> {
+        int index;
+        int num;
 
-        for(int i = 0; i < k; i++){
-            while(!q.isEmpty() && nums[q.getLast()] < nums[i]){
-                q.removeLast();
-            }
-            q.addLast(i);
+        public Info(int num, int index) {
+            this.num = num;
+            this.index = index;
         }
 
-        ans[0] = nums[q.getFirst()];
-        int idx = 1;
+        @Override
+        public int compareTo(Info i) {
+            return i.num - this.num;
+        }
+    }
 
-        for(int i = k ; i < n; i++){
-            while(!q.isEmpty() && nums[q.getLast()] < nums[i]){
-                q.removeLast();
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        
+        PriorityQueue<Info> pq = new PriorityQueue<>();
+        int n = nums.length;
+        int[] ans = new int[n-k+1];
+
+        for(int i = 0; i <k;i++){
+            pq.add(new Info(nums[i],i));
+        }
+        ans[0] = pq.peek().num;
+
+        int idx = 1;
+        for(int i = k; i <n;i++){
+            pq.add(new Info(nums[i],i));
+
+            while(pq.peek().index <= i - k){
+                pq.remove();
             }
-            if(!q.isEmpty() && q.getFirst() <= i-k){
-                q.removeFirst();
-            }
-            q.addLast(i);
-            ans[idx++] = nums[q.getFirst()]; 
+            ans[idx++] = pq.peek().num;
         }
         return ans;
-
-        // for(int i = 0; i < n-k+1; i++){
-        //     int max = Integer.MIN_VALUE;
-        //     for(int j = i; j < i+k; j++){
-        //         max = Math.max(max,nums[j]);
-        //     }
-        //     ans[i] = max;
-        // }
-        // return ans;
     }
 }
