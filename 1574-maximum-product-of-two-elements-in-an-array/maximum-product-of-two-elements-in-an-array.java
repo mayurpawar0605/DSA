@@ -4,10 +4,23 @@ class Solution {
         // int n = nums.length;
         // return (nums[n-1] - 1) * (nums[n-2] - 1);
 
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());
+        // PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.reverseOrder());
+        // for(int num : nums){
+        //     pq.add(num);
+        // }
+        // return (pq.remove() - 1) * (pq.remove() - 1); 
+
+        int max = -1;
+        int secondMax = -1;
+
         for(int num : nums){
-            pq.add(num);
+            if(num >= max){
+                secondMax = max;
+                max = num;
+            }else{
+                secondMax = Math.max(secondMax,num);
+            }
         }
-        return (pq.remove() - 1) * (pq.remove() - 1); 
+        return (max - 1) * (secondMax - 1);
     }
 }
