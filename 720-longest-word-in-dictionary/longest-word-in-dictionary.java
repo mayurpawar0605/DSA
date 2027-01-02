@@ -1,6 +1,7 @@
 class Solution {
     public String longestWord(String[] words) {
-        
+        Arrays.sort(words);
+
         Set<String> set = new HashSet<>();
         for(String s : words){
             set.add(s);
@@ -18,22 +19,25 @@ class Solution {
                 }
             }
             if(!notAns){
-                if(possibleAns.length() <= ans.length()){
-                    if(possibleAns.length() == ans.length()){
-                        //find lexicographically smaller
-                        String curr = ans.toString();
-                        for(int i = 0; i < possibleAns.length(); i++){
-                            if(possibleAns.charAt(i) != curr.charAt(i)){
-                                if(possibleAns.charAt(i) > curr.charAt(i)){
-                                    possibleAns = curr;
-                                }
-                                break;
-                            }
-                        }
-                    }else{
-                         possibleAns = ans.toString();
-                    }
+                // if(possibleAns.length() < ans.length()){
+                //     if(possibleAns.length() == ans.length()){
+                //         //find lexicographically smaller
+                //         String curr = ans.toString();
+                //         for(int i = 0; i < possibleAns.length(); i++){
+                //             if(possibleAns.charAt(i) != curr.charAt(i)){
+                //                 if(possibleAns.charAt(i) > curr.charAt(i)){
+                //                     possibleAns = curr;
+                //                 }
+                //                 break;
+                //             }
+                //         }
+                //     }else{
+                //          possibleAns = ans.toString();
+                //     }
                    
+                // }
+                if(possibleAns.length() < ans.length()){
+                    possibleAns = ans.toString();
                 }
             }
         }
