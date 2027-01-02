@@ -25,25 +25,44 @@ class Solution {
     }
 
     public int prefixCount(String[] words, String pref) {
-        //using trie
-        root = new Node();
-        root.freq = 0;
+
+        
+        int count = 0;
 
         for(String s : words){
-            insert(s);
-        }
-
-        Node curr = root;
-
-        for(char ch : pref.toCharArray()){
-
-            if(curr.children[ch-'a'] != null){
-                curr = curr.children[ch-'a'];
-            }else{
-                return 0;
+            if(s.startsWith(pref)){
+                count++;
             }
         }
-        return curr.freq;
+
+        return count;
+
+
+
+
+        //using trie
+        // root = new Node();
+        // root.freq = 0;
+
+        // for(String s : words){
+        //     insert(s);
+        // }
+
+        // Node curr = root;
+
+        // for(char ch : pref.toCharArray()){
+
+        //     if(curr.children[ch-'a'] != null){
+        //         curr = curr.children[ch-'a'];
+        //     }else{
+        //         return 0;
+        //     }
+        // }
+        // return curr.freq;
+
+
+
+
 
         // int count  = 0;
 
@@ -62,6 +81,8 @@ class Solution {
         //     }
         // }
         // return count;
+
+
 
 
 
